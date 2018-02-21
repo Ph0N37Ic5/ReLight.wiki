@@ -1,5 +1,3 @@
-# Observed DMX parameters
-
 ### Straight
 Parameters with a mathematically functional relation to output, such as intensity values going from 0 to 255 for an 8 bit parameter, 0 being dark and 255 being as bright as the fixture can shine.
 
