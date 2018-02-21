@@ -1,4 +1,3 @@
-# Abstractions
 In order to make a controller easier to use; a number of abstractions should be in place.
 
 ### Presets
