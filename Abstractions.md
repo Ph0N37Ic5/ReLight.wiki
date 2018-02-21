@@ -20,3 +20,10 @@ Presets already exists as a roundabout way of doing this, but say you could stor
 Allowing a master list of sequences that calls sequence lists would be useful. You could configure various transitions, such as leaving the previous list on until the first cue of the next list has loaded, or you could make sure the previous list has completely faded out before fading in the next one, giving a through black effect. You could implement executor page changes into this list keeping this out of the individual sequence.
 
 A feature that might also be implemented with this is the ability to execute two parallel sequences, and enable/disable them separately. Say you have a show that in some venues has a follow spot operator, but not all. You could have a sequence containing extra front lighting that you enabled when the follow spot where absent, that ran in parallel with your main sequence.
+
+### Executor
+Rather than assigning sequences/cue lists, cues, chases, effects, parameters or anything else that might accept physical input, directly to physical inputs; executors are created to handle the connection between the physical buttons, faders and wheels and the logical objects.
+
+An single physical input is defined as an executor, and multiple executors can be linked together to control multiple aspects of a logical object. Even the same aspect of a logical object can be controlled by multiple inputs through linking. You may for example have a physical fader on several fader layers, control the size of an effect.
+
+There should also be a possibility for several executors to refer to the same logical object without being linked. You could have executors referring to a sequence as a sequence and two chases of varying rate and cross fade times.
