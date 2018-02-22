@@ -9,7 +9,7 @@ Logically it can be represented as high and low static values, as well as rising
 
 Within the context of an executor all this again translates to a plethora of uses. The simplest being a flash button turning something on or off while the button is held down, possibly with the extension of an envelope. This would probably be best implemented using the flanks, in that a flash function would be turned on by the rising flank and then back off by the falling flank, as such it would be easy to extend the functionality to toggling by requiring the flanks to be equal, or that they should have one more of each flank before turning off.
 
-The flanks might also be used to trigger macro functions or other functions associated with the logical object an executor is bound to, this would be as simple as receive flank->do action, but I do believe the flank should be configurable, you could even allow separate functions to be executed on the up and down flanks.
+The flanks might also be used to trigger macro functions or other functions associated with the logical object an executor is bound to, this would be as simple as receive flank->do action, but I do believe the flank should be configurable, you could even allow separate functions to be executed on the rising and falling flanks.
 
 Timing would be implemented in much the same way as other functions, you could have a sync function on either or both flanks, allowing either a tap sync as two consecutive rising flanks, or a release sync as two consecutive falling flanks, or a quick setting by pressing on one beat and releasing on the next.
 
