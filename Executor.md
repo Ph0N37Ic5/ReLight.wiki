@@ -52,3 +52,17 @@ States as the engaged or disengaged immediate or stored state of a button, the c
 
 ### Functions
 The functions is the actual mapping between the physical input and the executor and related logic object controlled. It may be as simple as a `Go` trigger, advancing a sequence one step, or a more advanced call to a function block or node network.
+
+## Connections
+Not yet implemented section about connecting to the various logical components and what that entails.
+
+## Manipulations
+Executor definitions should exist within a pool, to which the physical inputs and outputs could connect. This creates two levels of many to one relations between physical controllers and indicators and logical objects. Manipulations of the physical objects could then happen on 3 levels, directly on the physical inputs, on the executor, or on the underlying logical object.
+
+The basic manipulation should be assign and move. Assign would create a link between one or more physical inputs and a logical object, creating a new executor in the executor pool if one does not already exist, and linking to the existing executor in the pool if one exists. Moving could also be seen as a basic operation, it would modify the selected object and cascade the change to all relations.
+
+Of more advanced operations we have delete and copy that would have to be able to work on multiple levels.
+
+Delete would if used on a physical object delete the definition of the physical input and the relation to the executor pool, nothing more, even when this leaves the pool executor without any physical connections. If a delete is executed on the pool executor, all the definitions of physical related inputs, their relation to the executor and the pool executor itself should be deleted. Deleting a logical object would equally delete all related executors and physical inputs.
+
+Copy would if used on a physical object create another instance of the physical object linked to the same pool executor. If used on a pool executor, would create a new pool executor bound to the same logical object, but with no physical objects. Copying a logical object would just make a copy of the logical object with no effect on any executors. However it would be prudent to make copy modes that would allow one to copy a pool executor with one, some or all the physical relations in place, or copy the logical object with a single branch or all branches of executors and physical objects connected. This could be achieved by allowing a long press on the copy button to give access to a page of copy options. These options could then be stored as default.
